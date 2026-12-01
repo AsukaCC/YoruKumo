@@ -1,65 +1,94 @@
 .page-content
-  padding: 2rem 0
-  flex: 1
-  width 80%
-  max-width: 1200px
+  padding 2.25rem 0 3rem
+  flex 1
+  width 84%
+  max-width 1120px
   min-width 320px
-  margin: 0 auto
+  margin 0 auto
   display flex
   flex-direction column
   gap 2rem
-  box-sizing: border-box
+  box-sizing border-box
   z-index 1
 
-
 .page-title
-  font-size: 1.5rem
-  color: var(--text-color)
+  font-size 1.65rem
+  font-weight 700
+  letter-spacing -0.02em
+  color var(--text-color)
 
   .tag-icon
-    width: 1.5rem
-    height: 1.5rem
+    width 1.5rem
+    height 1.5rem
 
 .post-list
   display flex
   flex-direction column
-  gap 1rem
-  padding: 2rem
+  gap 1.15rem
+  padding 1.25rem 1.5rem
 
 .post-year
-    position relative
-    h3
-        z-index  0
-        position absolute
-        top -3rem
-        left -1.5rem
-        font-size 8rem
-        z-index 1
-        font-weight: 700
-        color var(--text-color)
-        opacity 0.1
-        pointer-events none
-        user-select none
+  position relative
+  h3
+    position absolute
+    top -3rem
+    left -1.5rem
+    font-size 7.5rem
+    z-index 1
+    font-weight 800
+    letter-spacing -0.04em
+    color var(--text-color)
+    opacity 0.08
+    pointer-events none
+    user-select none
 
+// Liquid Glass Post Card
 .postItem
   width 100%
   display flex
   flex-direction column
-  padding 1rem
-  gap 0.8rem
-  text-overflow ellipsis
-  color: var(--text-color)
-  border-radius 1rem
-  box-shadow 0 2px 8px var(--shadow-color)
+  padding 1.45rem 1.65rem
+  gap 0.75rem
+  color var(--text-color)
+  border-radius var(--radius-card)
+  liquid-glass()
+  position relative
+  overflow hidden
+  transition transform 0.36s var(--ease-ios),
+             box-shadow 0.36s var(--ease-ios),
+             background 0.36s var(--ease-ios),
+             border-color 0.36s var(--ease-ios)
+
+  // Subtle top liquid specular sheen
+  &::before
+    content ''
+    position absolute
+    inset 0
+    border-radius inherit
+    background linear-gradient(125deg, rgba(255, 255, 255, 0.24) 0%, transparent 45%)
+    pointer-events none
+    opacity 0.75
+    transition opacity 0.36s var(--ease-ios)
+
+  &:hover
+    background-color var(--glass-bg-hover)
+    box-shadow var(--glass-shadow-hover)
+    border-color var(--primary-border)
+
+    &::before
+      opacity 1
+
+    .postItem-title
+      color var(--text-color)
+
+    .postItem-tag
+      background-color var(--glass-control-hover-fill)
+      border-color var(--glass-edge)
+      color var(--text-color)
 
   html.no-gsap &
-    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease
     &:hover
-      transform: scale(1.015)
-      box-shadow 0 10px 25px var(--shadow-color)
-      background-color var(--main-color)
-      & .postItem-tag
-        background-color var(--secondary-color)
+      transform translateY(-4px) scale(1.01)
 
   .postItem-title
     display -webkit-box
@@ -67,30 +96,39 @@
     -webkit-box-orient vertical
     overflow hidden
     text-overflow ellipsis
-    word-break break-all
-    font-size 1.5rem
+    word-break break-word
+    font-size 1.38rem
     font-weight 700
+    letter-spacing -0.015em
+    line-height 1.35
+    color var(--text-color)
+    transition color 0.28s var(--ease-ios)
 
   .postItem-date
-    font-size 0.8rem
+    font-size 0.82rem
+    color var(--secondary-text-color)
+    font-variant-numeric tabular-nums
 
   .postItem-tags
     display flex
     justify-content flex-start
     align-items center
-    gap 0.5rem
+    gap 0.45rem
     flex-wrap wrap
-    font-size 0.8rem
+    font-size 0.78rem
 
   .postItem-tag
     display inline-flex
     justify-content center
     align-items center
-    padding 0.2rem 0.5rem
-    border-radius 0.5rem
-    background-color var(--main-color)
-    color var(--text-color)
-    transition background-color 0.3s ease
+    padding 0.24rem 0.72rem
+    border-radius var(--radius-pill)
+    liquid-glass-pill()
+    color var(--secondary-text-color)
+    font-weight 500
+    transition background 0.28s var(--ease-ios),
+               color 0.28s var(--ease-ios),
+               border-color 0.28s var(--ease-ios)
 
   .postItem-excerpt
     display -webkit-box
@@ -98,45 +136,43 @@
     -webkit-box-orient vertical
     overflow hidden
     text-overflow ellipsis
-    word-break break-all
-    font-size 0.8rem
-
+    word-break break-word
+    font-size 0.92rem
+    line-height 1.65
+    color var(--secondary-text-color)
 
 body.is-home
   .body-page-view
-    min-height: 100vh
-
+    min-height 100vh
 
 @media (max-width: 768px)
   .page-content
-    width 95%
-    padding 1rem 0
-    gap 1rem
+    width 94%
+    padding 1.25rem 0 2rem
+    gap 1.25rem
+
+  .post-list
+    padding 0.5rem 0.25rem
 
   .postItem
-    padding 1rem 0.8rem
+    padding 1.15rem 1.15rem
     gap 0.6rem
+    border-radius 18px
 
     .postItem-title
-      font-size 1.2rem
+      font-size 1.15rem
       -webkit-line-clamp 2
 
     .postItem-date
-      font-size 0.75rem
+      font-size 0.76rem
 
     .postItem-tags
-      gap 0.4rem
+      gap 0.35rem
 
     .postItem-tag
-      font-size 0.7rem
-      padding 0.15rem 0.4rem
-      border-radius 0.3rem
+      font-size 0.72rem
+      padding 0.18rem 0.58rem
 
     .postItem-excerpt
-      font-size 0.75rem
+      font-size 0.84rem
       -webkit-line-clamp 3
-
-
-
-
-

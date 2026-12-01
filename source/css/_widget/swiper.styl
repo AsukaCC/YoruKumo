@@ -1,16 +1,27 @@
 #swiper-container
   width 100%
-  height 10rem
+  height 13.5rem
   overflow hidden
   position relative
 
+  // Soft atmospheric mist fade into the ambient liquid glass canvas
+  &::after
+    content ''
+    position absolute
+    left 0
+    right 0
+    bottom 0
+    height 4.5rem
+    background linear-gradient(to bottom, transparent 0%, var(--secondary-color) 100%)
+    pointer-events none
+    z-index 2
 
 #swiper-container img
-    width 100%
-    height 100%
-    object-fit cover
-    object-position: 0 40%
-
+  width 100%
+  height 100%
+  object-fit cover
+  object-position 0 40%
+  filter saturate(1.12) contrast(1.02)
 
 #swiper-container .shadow
   position absolute
@@ -18,5 +29,9 @@
   left 0
   width 100%
   height 100%
-  background-color: var(--shadow-color)
+  background linear-gradient(180deg, rgba(15, 23, 42, 0.16) 0%, rgba(15, 23, 42, 0.04) 55%, transparent 100%)
+  z-index 1
 
+@media (max-width: 768px)
+  #swiper-container
+    height 10.5rem

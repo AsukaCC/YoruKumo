@@ -1,35 +1,215 @@
 :root
-    --main-color #f8f8f8
-    --secondary-color #ffffff
-    --text-color #171717
-    --secondary-text-color #6f6f6f
-    --shadow-color #FFFFFF33
-    --shadow-color1 #0000001a
-    --shadow-color2 #0000000d
-    --header-bg rgba(255, 255, 255, 0.75)
-    --header-bg-transparent rgba(255, 255, 255, 0)
-    --mobile-menu-bg rgba(255, 255, 255, 0.92)
+    // ==========================================
+    // @asukacc/liquid-sc Semantic Tokens (Light)
+    // ==========================================
+    --background unquote('oklch(0.985 0.002 260)')
+    --foreground unquote('oklch(0.2 0.005 260)')
+    --card unquote('oklch(1 0 0)')
+    --card-foreground unquote('oklch(0.2 0.005 260)')
+    --popover unquote('oklch(1 0 0)')
+    --popover-foreground unquote('oklch(0.2 0.005 260)')
+    --primary unquote('oklch(0.603 0.218 257.4)')
+    --primary-foreground unquote('oklch(1 0 0)')
+    --secondary unquote('oklch(0.955 0.003 260)')
+    --secondary-foreground unquote('oklch(0.2 0.005 260)')
+    --muted unquote('oklch(0.955 0.003 260)')
+    --muted-foreground unquote('oklch(0.55 0.01 260)')
+    --border unquote('oklch(0.91 0.004 260)')
+    --ring unquote('oklch(0.603 0.218 257.4)')
 
-// 暗色模式变量混合器 (Mixin)
+    // Apple Liquid Glass tokens (Light — exact @asukacc/liquid-sc)
+    --glass-fill unquote('oklch(0.992 0.003 260 / 62%)')
+    --glass-fill-clear unquote('oklch(1 0 0 / 38%)')
+    --glass-fill-strong unquote('oklch(0.995 0.002 260 / 80%)')
+    --glass-control-fill unquote('oklch(1 0 0 / 56%)')
+    --glass-control-hover-fill unquote('oklch(1 0 0 / 74%)')
+    --glass-edge unquote('oklch(0.2 0.015 260 / 11%)')
+    --glass-highlight unquote('oklch(1 0 0 / 92%)')
+    --glass-rim-side unquote('oklch(1 0 0 / 58%)')
+    --glass-rim-bottom unquote('oklch(1 0 0 / 44%)')
+    --glass-top-glow unquote('oklch(1 0 0 / 56%)')
+    --glass-bottom-glow unquote('oklch(0.72 0.06 255 / 12%)')
+    --glass-specular-top unquote('oklch(1 0 0 / 46%)')
+    --glass-specular-mid unquote('oklch(1 0 0 / 12%)')
+    --glass-specular-bottom unquote('oklch(0.78 0.04 255 / 10%)')
+    --glass-sheen unquote('oklch(1 0 0 / 42%)')
+    --glass-sheen-edge unquote('oklch(1 0 0 / 24%)')
+    --glass-blur-px 24px
+    --glass-blur-clear-px 14px
+    --glass-blur-thick-px 36px
+    --glass-saturate 195%
+    --glass-saturate-clear 215%
+    --glass-brightness 1.04
+    --glass-contrast 1.02
+
+    // Apple iOS 26 Liquid Motion & Optical Lens/Ripple tokens
+    --ease-liquid cubic-bezier(0.22, 1, 0.36, 1)
+    --ease-liquid-spring cubic-bezier(0.22, 1.06, 0.36, 1)
+    --ease-spring cubic-bezier(0.34, 1.56, 0.64, 1)
+    --ease-apple cubic-bezier(0.32, 0.72, 0, 1)
+    --ease-ios var(--ease-liquid)
+    --liquid-lens unquote('oklch(1 0 0 / 48%)')
+    --liquid-lens-tint unquote('oklch(0.603 0.18 257.4 / 12%)')
+    --liquid-ripple-core unquote('oklch(1 0 0 / 62%)')
+    --liquid-ripple-ring unquote('oklch(0.68 0.14 255 / 18%)')
+
+    // Semantic Aliases for YoruKumo Components
+    --primary-color var(--primary)
+    --primary-hover unquote('oklch(0.54 0.22 257.4)')
+    --accent-text unquote('oklch(0.44 0.19 257.4)')
+    --primary-soft unquote('oklch(0.603 0.218 257.4 / 12%)')
+    --primary-border unquote('oklch(0.603 0.218 257.4 / 28%)')
+    --primary-glow unquote('oklch(0.603 0.218 257.4 / 24%)')
+
+    --main-color var(--glass-fill)
+    --secondary-color var(--background)
+    --surface-solid var(--card)
+    --text-color var(--foreground)
+    --secondary-text-color var(--muted-foreground)
+    --muted-text-color var(--muted-foreground)
+
+    // Subtle Ambient Canvas Gradients behind Liquid Glass
+    --bg-gradient-1 unquote('oklch(0.84 0.08 245 / 34%)')
+    --bg-gradient-2 unquote('oklch(0.86 0.07 290 / 26%)')
+    --bg-gradient-3 unquote('oklch(0.88 0.06 190 / 22%)')
+
+    // Composite Glass Surface Aliases
+    --glass-bg var(--glass-fill)
+    --glass-bg-hover unquote('oklch(1 0 0 / 58%)')
+    --glass-bg-strong var(--glass-fill-strong)
+    --glass-bg-subtle unquote('oklch(1 0 0 / 42%)')
+    --glass-pill-bg var(--glass-control-fill)
+    --glass-pill-hover var(--glass-control-hover-fill)
+    --glass-border var(--glass-edge)
+    --glass-border-subtle var(--border)
+    --glass-divider var(--border)
+
+    // Fresnel 4-Sided Specular Rim + Caustic Inner Glow + Elevation
+    --glass-fresnel unquote('inset 0 1px 0 0 var(--glass-highlight), inset 1px 0 0 0 var(--glass-rim-side), inset -1px 0 0 0 var(--glass-rim-side), inset 0 -1px 0 0 var(--glass-rim-bottom), inset 0 12px 24px -14px var(--glass-top-glow), inset 0 -10px 20px -14px var(--glass-bottom-glow)')
+    --glass-shadow unquote('var(--glass-fresnel), 0 0 0 1px var(--glass-edge), 0 18px 42px -14px oklch(0.2 0.025 260 / 18%), 0 6px 16px -6px oklch(0.2 0.02 260 / 9%), 0 1px 2px oklch(0.2 0.015 260 / 6%)')
+    --glass-shadow-hover unquote('var(--glass-fresnel), 0 0 0 1px var(--primary-border), 0 22px 48px -14px oklch(0.2 0.025 260 / 24%), 0 8px 20px -6px oklch(0.603 0.218 257.4 / 14%)')
+    --glass-shadow-float unquote('var(--glass-fresnel), 0 0 0 1px var(--glass-edge), 0 20px 46px -12px oklch(0.2 0.025 260 / 22%), 0 6px 16px -6px oklch(0.2 0.02 260 / 10%)')
+    --glass-control-shadow unquote('inset 0 1px 0 0 var(--glass-highlight), inset 1px 0 0 0 var(--glass-rim-side), inset -1px 0 0 0 var(--glass-rim-side), inset 0 -1px 0 0 var(--glass-rim-bottom), 0 4px 14px -4px oklch(0.2 0.02 260 / 12%), 0 1px 2px oklch(0.2 0.015 260 / 6%)')
+
+    --glass-blur blur(var(--glass-blur-px)) saturate(var(--glass-saturate)) brightness(var(--glass-brightness)) contrast(var(--glass-contrast))
+    --glass-blur-clear blur(var(--glass-blur-clear-px)) saturate(var(--glass-saturate-clear)) brightness(calc(var(--glass-brightness) + 0.03)) contrast(var(--glass-contrast))
+    --glass-blur-heavy blur(var(--glass-blur-thick-px)) saturate(var(--glass-saturate)) brightness(1.02)
+
+    --shadow-color unquote('oklch(0.2 0.02 260 / 10%)')
+    --shadow-color1 unquote('oklch(0.2 0.02 260 / 14%)')
+    --shadow-color2 unquote('oklch(0.2 0.02 260 / 6%)')
+
+    --header-bg var(--glass-fill-strong)
+    --header-bg-transparent unquote('oklch(1 0 0 / 18%)')
+    --mobile-menu-bg var(--glass-fill-strong)
+
+    --radius-card 22px
+    --radius-card-lg 28px
+    --radius-pill 9999px
+
+// ==========================================
+// @asukacc/liquid-sc Dark Mode Tokens
+// ==========================================
 set-dark-theme()
-  --main-color #18181b
-  --secondary-color #09090b
-  --text-color #ededed
-  --secondary-text-color #a0a0a0
-  --shadow-color #00000033
-  --shadow-color1 #ffffff1a
-  --shadow-color2 #ffffff0d
-  --header-bg rgba(9, 9, 11, 0.75)
-  --header-bg-transparent rgba(9, 9, 11, 0)
-  --mobile-menu-bg rgba(9, 9, 11, 0.95)
+  --background unquote('oklch(0.15 0.003 260)')
+  --foreground unquote('oklch(0.97 0.002 260)')
+  --card unquote('oklch(0.21 0.004 260)')
+  --card-foreground unquote('oklch(0.97 0.002 260)')
+  --popover unquote('oklch(0.23 0.004 260)')
+  --popover-foreground unquote('oklch(0.97 0.002 260)')
+  --primary unquote('oklch(0.645 0.2 255)')
+  --primary-foreground unquote('oklch(1 0 0)')
+  --secondary unquote('oklch(0.28 0.004 260)')
+  --secondary-foreground unquote('oklch(0.97 0.002 260)')
+  --muted unquote('oklch(0.28 0.004 260)')
+  --muted-foreground unquote('oklch(0.71 0.008 260)')
+  --border unquote('oklch(1 0 0 / 10%)')
+  --ring unquote('oklch(0.645 0.2 255)')
 
-// 优先通过 data-theme 属性切换，方便后续手动控制
+  --glass-fill unquote('oklch(0.24 0.008 260 / 58%)')
+  --glass-fill-clear unquote('oklch(0.28 0.01 260 / 36%)')
+  --glass-fill-strong unquote('oklch(0.22 0.006 260 / 78%)')
+  --glass-control-fill unquote('oklch(1 0 0 / 10%)')
+  --glass-control-hover-fill unquote('oklch(1 0 0 / 16%)')
+  --glass-edge unquote('oklch(1 0 0 / 15%)')
+  --glass-highlight unquote('oklch(1 0 0 / 28%)')
+  --glass-rim-side unquote('oklch(1 0 0 / 13%)')
+  --glass-rim-bottom unquote('oklch(1 0 0 / 9%)')
+  --glass-top-glow unquote('oklch(1 0 0 / 12%)')
+  --glass-bottom-glow unquote('oklch(0.7 0.08 255 / 10%)')
+  --glass-specular-top unquote('oklch(1 0 0 / 14%)')
+  --glass-specular-mid unquote('oklch(1 0 0 / 4%)')
+  --glass-specular-bottom unquote('oklch(0.72 0.06 255 / 8%)')
+  --glass-sheen unquote('oklch(1 0 0 / 18%)')
+  --glass-sheen-edge unquote('oklch(1 0 0 / 10%)')
+  --glass-brightness 1.08
+  --glass-contrast 1.04
+
+  --liquid-lens unquote('oklch(1 0 0 / 26%)')
+  --liquid-lens-tint unquote('oklch(0.72 0.15 255 / 14%)')
+  --liquid-ripple-core unquote('oklch(1 0 0 / 42%)')
+  --liquid-ripple-ring unquote('oklch(0.74 0.14 255 / 22%)')
+
+  --primary-hover unquote('oklch(0.72 0.19 255)')
+  --accent-text unquote('oklch(0.84 0.12 248)')
+  --primary-soft unquote('oklch(0.645 0.2 255 / 18%)')
+  --primary-border unquote('oklch(0.645 0.2 255 / 38%)')
+  --primary-glow unquote('oklch(0.645 0.2 255 / 34%)')
+
+  --glass-bg-hover unquote('oklch(0.32 0.012 260 / 52%)')
+
+  --bg-gradient-1 unquote('oklch(0.45 0.14 255 / 22%)')
+  --bg-gradient-2 unquote('oklch(0.42 0.14 290 / 18%)')
+  --bg-gradient-3 unquote('oklch(0.45 0.10 190 / 14%)')
+
+  --glass-bg-subtle unquote('oklch(1 0 0 / 5%)')
+  --glass-shadow unquote('var(--glass-fresnel), 0 0 0 1px var(--glass-edge), 0 20px 48px -12px oklch(0 0 0 / 58%), 0 6px 18px -6px oklch(0 0 0 / 34%), 0 1px 2px oklch(0 0 0 / 24%)')
+  --glass-shadow-hover unquote('var(--glass-fresnel), 0 0 0 1px var(--primary-border), 0 24px 54px -12px oklch(0 0 0 / 68%), 0 8px 22px -6px oklch(0.645 0.2 255 / 20%)')
+  --glass-shadow-float unquote('var(--glass-fresnel), 0 0 0 1px var(--glass-edge), 0 20px 48px -12px oklch(0 0 0 / 62%), 0 6px 18px -6px oklch(0 0 0 / 36%)')
+  --glass-control-shadow unquote('inset 0 1px 0 0 var(--glass-highlight), inset 1px 0 0 0 var(--glass-rim-side), inset -1px 0 0 0 var(--glass-rim-side), inset 0 -1px 0 0 var(--glass-rim-bottom), 0 6px 18px -6px oklch(0 0 0 / 42%), 0 1px 2px oklch(0 0 0 / 24%)')
+
+  --shadow-color unquote('oklch(0 0 0 / 38%)')
+  --shadow-color1 unquote('oklch(1 0 0 / 14%)')
+  --shadow-color2 unquote('oklch(0 0 0 / 25%)')
+
+  --header-bg-transparent unquote('oklch(0.15 0.003 260 / 24%)')
+
+// Driven by <html class="dark"> (per @asukacc/liquid-sc) and data-theme='dark'
+html.dark,
 html[data-theme='dark']
   set-dark-theme()
 
-// 优雅降级：系统主题为 dark 且 JS 没有强制指定为 light 时启用暗色
 @media (prefers-color-scheme: dark)
-  :root:not([data-theme='light'])
+  :root:not([data-theme='light']):not(.light)
     set-dark-theme()
 
+// ==========================================
+// Apple Liquid Glass Material Mixins (Default: @asukacc/liquid-sc highest-transparency `clear`)
+// ==========================================
+liquid-glass(bg = var(--glass-fill-clear), blur = var(--glass-blur-clear), shadow = var(--glass-shadow))
+  background-color bg
+  background-image linear-gradient(155deg, var(--glass-specular-top) 0%, var(--glass-specular-mid) 28%, transparent 58%, var(--glass-specular-bottom) 100%)
+  backdrop-filter blur
+  -webkit-backdrop-filter blur
+  border 1px solid var(--glass-edge)
+  box-shadow shadow
 
+  @media (prefers-reduced-transparency: reduce)
+    background-color var(--popover)
+    background-image none
+    backdrop-filter none
+    -webkit-backdrop-filter none
+
+liquid-glass-pill()
+  background-color var(--glass-fill-clear)
+  background-image linear-gradient(165deg, var(--glass-specular-top) 0%, transparent 55%, var(--glass-specular-bottom) 100%)
+  backdrop-filter var(--glass-blur-clear)
+  -webkit-backdrop-filter var(--glass-blur-clear)
+  border 1px solid var(--glass-edge)
+  box-shadow var(--glass-control-shadow)
+
+  @media (prefers-reduced-transparency: reduce)
+    background-color var(--background)
+    background-image none
+    backdrop-filter none
+    -webkit-backdrop-filter none

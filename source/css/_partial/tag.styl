@@ -1,60 +1,74 @@
-// 标签首页样式
+// Liquid Glass Tag Index Page
 .tag-index-page
   .tag-page
     display flex
     justify-content flex-start
-    gap 2rem
+    gap 1.75rem
     position relative
 
     .tag-sidebar
       position sticky
-      top 80px
+      top 5.5rem
       height fit-content
       flex none
-      width 15rem
+      width 15.5rem
 
     .tag-list
       flex 1
       min-width 0
 
     .tag-item
-      background-color var(--main-color)
-      border-radius 1rem
-      padding 1.5rem
-      margin-bottom 1.5rem
-      box-shadow 0 0 0.5rem var(--shadow-color1)
-      scroll-margin-top 100px
-      min-height 280px
+      liquid-glass()
+      border-radius var(--radius-card)
+      padding 1.5rem 1.65rem
+      margin-bottom 1.35rem
+      scroll-margin-top 6rem
+      min-height 260px
       display flex
       flex-direction column
+      transition transform 0.34s var(--ease-ios),
+                 box-shadow 0.34s var(--ease-ios),
+                 background 0.34s var(--ease-ios),
+                 border-color 0.34s var(--ease-ios)
+
+      &:hover
+        background var(--glass-bg-hover)
+        box-shadow var(--glass-shadow-hover)
+        border-color var(--primary-border)
 
       html.no-gsap &
-        transition all 0.3s ease
         &:hover
-          transform translateY(-2px)
-          box-shadow 0 0.5rem 1rem var(--shadow-color1)
+          transform translateY(-3px)
 
       &:target
         animation highlight 1s ease-out
 
       .tag-name
         margin-bottom 1rem
-        border-bottom 1px solid var(--secondary-text-color)
-        padding-bottom 0.5rem
+        border-bottom 1px solid var(--glass-divider)
+        padding-bottom 0.65rem
         display flex
         align-items center
         gap 0.5rem
         font-size 1.2rem
-        font-weight bold
+        font-weight 700
+        letter-spacing -0.015em
 
         .tag-icon
-          margin-right 0.5rem
+          margin-right 0.3rem
           width 1.2rem
           height 1.2rem
+          color var(--primary-color)
 
         .tag-count
-          color var(--secondary-text-color)
-          font-size 0.9rem
+          color var(--primary-color)
+          background var(--primary-soft)
+          border 1px solid var(--primary-border)
+          padding 0.12rem 0.6rem
+          border-radius var(--radius-pill)
+          font-size 0.8rem
+          font-weight 600
+          margin-left auto
 
       .tag-posts
         flex 1
@@ -64,55 +78,62 @@
           display flex
           justify-content space-between
           align-items center
-          padding 0.5rem 0
+          padding 0.55rem 0.4rem
+          border-radius 10px
+          transition background 0.25s var(--ease-ios)
+
+          &:hover
+            background var(--glass-bg-subtle)
 
           a
             color var(--text-color)
-            transition all 0.25s ease
+            transition all 0.25s var(--ease-ios)
             position relative
             display inline-flex
             align-items center
 
             &:hover
-              color var(--secondary-text-color)
+              color var(--text-color)
               padding-left 6px
 
           .post-date
             color var(--secondary-text-color)
-            font-size 0.9rem
+            font-size 0.85rem
+            font-variant-numeric tabular-nums
 
       .tag-view-all
         margin-top auto
-        padding-top 1rem
-        border-top 1px solid var(--secondary-text-color)
+        padding-top 0.9rem
+        border-top 1px solid var(--glass-divider)
         text-align right
 
         .view-all-link
           display inline-flex
           align-items center
-          color var(--secondary-text-color)
-          font-size 0.9rem
-          transition all 0.3s ease
+          color var(--primary-color)
+          font-size 0.88rem
+          font-weight 600
+          transition all 0.28s var(--ease-ios)
 
           &:hover
-            color var(--text-color)
-            transform translateX(5px)
+            opacity 0.82
+            transform translateX(4px)
 
           i
-            margin-left 0.5rem
+            margin-left 0.45rem
             font-size 0.8rem
 
-// 标签详情页样式
+// Tag Detail Page
 .tag-detail-page
   width 100%
-  max-width 800px
+  max-width 860px
   margin 0 auto
   padding 2rem 0
 
   .page-title
     display flex
     align-items center
-    gap 1rem
+    gap 0.85rem
     margin-bottom 1.5rem
 
     h2
@@ -122,83 +143,89 @@
       gap 0.5rem
 
     .tag-count
-      font-size 0.9rem
-      color var(--secondary-text-color)
-      background-color var(--main-color)
-      padding 0.3rem 0.8rem
-      border-radius 2rem
-      box-shadow 0 2px 8px var(--shadow-color)
+      font-size 0.85rem
+      font-weight 600
+      color var(--primary-color)
+      liquid-glass-pill()
+      padding 0.28rem 0.85rem
+      border-radius var(--radius-pill)
 
   .tag-detail
     width 100%
 
     .tag-posts-list
       .tag-post-item
-        background-color var(--main-color)
-        border-radius 1rem
-        padding 1.5rem
-        margin-bottom 1.5rem
-        box-shadow 0 0 0.5rem var(--shadow-color1)
+        liquid-glass()
+        border-radius var(--radius-card)
+        padding 1.5rem 1.65rem
+        margin-bottom 1.25rem
+        transition transform 0.34s var(--ease-ios),
+                   box-shadow 0.34s var(--ease-ios),
+                   background 0.34s var(--ease-ios),
+                   border-color 0.34s var(--ease-ios)
+
+        &:hover
+          background var(--glass-bg-hover)
+          box-shadow var(--glass-shadow-hover)
+          border-color var(--primary-border)
 
         html.no-gsap &
-          transition all 0.3s ease
           &:hover
-            transform translateY(-2px)
-            box-shadow 0 0.5rem 1rem var(--shadow-color1)
+            transform translateY(-3px)
 
         .post-info
           .post-title
-            margin-bottom 1rem
+            margin-bottom 0.75rem
 
             a
-              font-size 1.4rem
-              font-weight bold
+              font-size 1.35rem
+              font-weight 700
+              letter-spacing -0.015em
               color var(--text-color)
-              transition all 0.3s ease
+              transition color 0.25s var(--ease-ios)
 
               &:hover
-                color var(--secondary-text-color)
+                color var(--primary-color)
 
           .post-meta
             display flex
             align-items center
-            gap 1rem
-            margin-bottom 1rem
+            gap 0.9rem
+            margin-bottom 0.85rem
             color var(--secondary-text-color)
-            font-size 0.9rem
+            font-size 0.86rem
 
             .post-category
               display flex
               align-items center
-              gap 0.5rem
+              gap 0.45rem
 
               i
                 font-size 0.8rem
 
               a
                 color var(--secondary-text-color)
-                transition all 0.3s ease
+                transition color 0.25s var(--ease-ios)
 
                 &:hover
-                  color var(--text-color)
+                  color var(--primary-color)
 
           .post-excerpt
-            color var(--text-color)
-            font-size 0.95rem
-            line-height 1.6
-            opacity 0.9
+            color var(--secondary-text-color)
+            font-size 0.94rem
+            line-height 1.65
 
-// 高亮动画
 @keyframes highlight
   0%
-    background-color var(--secondary-text-color)
+    border-color var(--primary-color)
+    box-shadow 0 0 0 4px var(--primary-soft)
   100%
-    background-color var(--main-color)
+    border-color var(--glass-border)
+    box-shadow var(--glass-shadow)
 
-// 响应式布局
 @media (max-width: 768px)
   .tag-index-page
-    padding 0 1rem
+    padding 0 0.5rem
 
     .tag-page
       flex-direction column
@@ -207,10 +234,10 @@
         position relative
         top 0
         width 100%
-        margin-bottom 2rem
+        margin-bottom 1.5rem
 
       .tag-list
         width 100%
 
   .tag-detail-page
-    padding 0 1rem
+    padding 0 0.5rem

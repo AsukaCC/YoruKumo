@@ -1,139 +1,145 @@
 .tag-widget
   width 100%
   max-height calc(100vh - 8rem)
-  background-color: var(--main-color)
-  border-radius: 1rem
-  padding: 1.5rem
-  box-shadow: 0 0 0.5rem var(--shadow-color1)
-  overflow-y: auto
-  transition: all 0.3s ease
-  display: flex
-  flex-direction: column
+  liquid-glass()
+  border-radius var(--radius-card)
+  padding 1.35rem
+  overflow-y auto
+  transition box-shadow 0.3s var(--ease-ios), background 0.3s var(--ease-ios)
+  display flex
+  flex-direction column
 
   &:hover
-    box-shadow: 0 0.5rem 1rem var(--shadow-color1)
+    box-shadow var(--glass-shadow-hover)
 
   .widget-title
-    font-size: 1.2rem
-    font-weight: bold
-    color: var(--text-color)
-    margin-bottom: 1rem
-    padding-bottom: 0.5rem
-    border-bottom: 1px solid var(--secondary-text-color)
+    font-size 1.12rem
+    font-weight 700
+    letter-spacing -0.015em
+    color var(--text-color)
+    margin-bottom 0.9rem
+    padding-bottom 0.6rem
+    border-bottom 1px solid var(--glass-divider)
 
   .widget-content
     flex 1
-    display: flex
-    flex-direction: column
-    overflow-y: auto
-    list-style-position: inside
+    display flex
+    flex-direction column
+    gap 0.25rem
+    overflow-y auto
+    list-style-position inside
 
     .tag-widget-item
-      display: flex
-      align-items: center
-      margin-bottom: 0.8rem
-      list-style: none
-      padding-left: 0
+      display flex
+      align-items center
+      list-style none
+      padding-left 0
 
       a
         display flex
         align-items center
         gap 0.5rem
-        font-size 1rem
-        width: 100%
+        font-size 0.94rem
+        width 100%
+        padding 0.45rem 0.65rem
+        border-radius 12px
         color var(--text-color)
-        transition all 0.25s ease
+        transition all 0.25s var(--ease-ios)
 
         &:hover
-          color var(--secondary-text-color)
-          transform translateX(5px)
+          background-color var(--glass-control-hover-fill)
+          color var(--text-color)
+          transform translateX(3px)
 
           .tag-widget-count
-            background-color var(--text-color)
-            color var(--secondary-color)
+            background var(--primary-color)
+            color #ffffff
+            border-color transparent
 
         .tag-widget-icon
-          width 1.2rem
-          height 1.2rem
-          transition transform 0.25s ease
+          width 1.1rem
+          height 1.1rem
+          transition transform 0.25s var(--ease-ios)
 
         &:hover .tag-widget-icon
-          transform scale(1.15) rotate(5deg)
+          transform scale(1.12) rotate(5deg)
 
         .tag-widget-count
-          margin-left: auto
-          font-size: 0.8rem
-          color: var(--secondary-text-color)
-          background-color: var(--secondary-color)
-          padding: 0.2rem 0.5rem
-          border-radius: 0.5rem
-          transition all 0.25s ease
+          margin-left auto
+          font-size 0.76rem
+          font-weight 600
+          color var(--secondary-text-color)
+          liquid-glass-pill()
+          padding 0.14rem 0.55rem
+          border-radius var(--radius-pill)
+          font-variant-numeric tabular-nums
+          transition all 0.25s var(--ease-ios)
 
-// 自定义滚动条样式
 .tag-widget::-webkit-scrollbar
-  width: 4px
+  width 4px
 
 .tag-widget::-webkit-scrollbar-track
-  background: transparent
+  background transparent
 
 .tag-widget::-webkit-scrollbar-thumb
-  background: var(--secondary-text-color)
-  border-radius: 2px
+  background var(--glass-border-subtle)
+  border-radius 9999px
 
   &:hover
-    background: var(--text-color)
-.tag-toggle-btn
-  display: none
+    background var(--secondary-text-color)
 
-// 移动端样式
+.tag-toggle-btn
+  display none
+
 @media (max-width: 768px)
   .tag-widget
-    position: fixed
-    left -100%
-    top 4rem
-    bottom 4rem
+    position fixed
+    left -105%
+    top 5rem
+    bottom 5rem
     margin 0
-    width 15rem
-    border-radius: 0
-    z-index: 1001
-    transition: left 0.3s ease
+    width 16rem
+    border-radius 0 var(--radius-card) var(--radius-card) 0
+    z-index 1001
+    transition left 0.38s var(--ease-ios)
 
     &.active
       left 0
 
   .tag-toggle-btn
-    position: fixed
-    left: 1rem
-    bottom: 2rem
-    width: 3rem
-    height: 3rem
-    padding: 0.8rem
-    border-radius: 50%
-    background: var(--main-color)
-    box-shadow: 0 0 0.5rem var(--shadow-color1)
-    display: flex
-    justify-content: center
-    align-items: center
-    z-index: 1000
-    cursor: pointer
-    transition: all 0.3s ease
+    position fixed
+    left 1.25rem
+    bottom 1.75rem
+    width 3rem
+    height 3rem
+    padding 0.75rem
+    border-radius 50%
+    liquid-glass(var(--glass-bg-strong), var(--glass-blur-heavy), var(--glass-shadow-float))
+    display flex
+    justify-content center
+    align-items center
+    z-index 1000
+    cursor pointer
+    transition all 0.3s var(--ease-ios)
 
     &:hover
-      transform: scale(1.1)
-      box-shadow: 0 0 1rem var(--shadow-color1)
+      transform scale(1.08)
+      border-color var(--primary-border)
 
   .tag-overlay
-    display: none
-    position: fixed
-    top: 0
-    left: 0
-    right: 0
-    bottom: 0
-    background: rgba(0, 0, 0, 0.5)
-    z-index: 1000
-    opacity: 0
-    transition: opacity 0.3s ease
+    display none
+    position fixed
+    top 0
+    left 0
+    right 0
+    bottom 0
+    background rgba(8, 12, 24, 0.42)
+    backdrop-filter blur(6px)
+    -webkit-backdrop-filter blur(6px)
+    z-index 1000
+    opacity 0
+    transition opacity 0.3s var(--ease-ios)
 
     &.active
-      display: block
-      opacity: 1
+      display block
+      opacity 1

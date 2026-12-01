@@ -1,94 +1,96 @@
-// 桑基图归档页面样式
+// iOS Liquid Glass Sankey Archive / Stats Styles
 .sankey-archive-container
   width 100%
   display flex
   flex-direction column
-  gap 2rem
-  margin 1rem 0
+  gap 1.75rem
+  margin 0.5rem 0 1.5rem
 
-  // 1. 控制面板 (Tabs & Filter Info)
+  // 1. Floating Glass Control Bar & iOS Segmented Tabs
   .sankey-controls
     display flex
     flex-wrap wrap
     justify-content space-between
     align-items center
-    gap 1.5rem
-    padding 1rem 1.5rem
-    background var(--main-color)
-    border-radius 1rem
-    box-shadow 0 2px 8px var(--shadow-color2)
-    border 1px solid var(--shadow-color1)
+    gap 1.25rem
+    padding 0.9rem 1.35rem
+    liquid-glass()
+    border-radius var(--radius-card)
 
     .sankey-tabs
       display flex
-      gap 0.5rem
+      gap 0.35rem
       flex-wrap wrap
+      padding 0.25rem
+      background var(--glass-bg-subtle)
+      border 1px solid var(--glass-border-subtle)
+      border-radius var(--radius-pill)
 
       .sankey-tab
         background transparent
-        border 1px solid var(--secondary-text-color)
-        color var(--text-color)
-        padding 0.5rem 1.2rem
-        border-radius 2rem
+        border 1px solid transparent
+        color var(--secondary-text-color)
+        padding 0.45rem 1.1rem
+        border-radius var(--radius-pill)
         cursor pointer
         font-family inherit
-        font-size 0.9rem
-        font-weight 500
-        transition all 0.3s cubic-bezier(0.4, 0, 0.2, 1)
+        font-size 0.88rem
+        font-weight 600
+        transition all 0.28s var(--ease-ios)
 
         &:hover
-          background var(--shadow-color1)
-          transform translateY(-1px)
+          color var(--text-color)
+          background var(--glass-pill-bg)
 
         &.active
-          background var(--text-color)
-          color var(--main-color)
-          border-color var(--text-color)
-          box-shadow 0 4px 10px var(--shadow-color1)
+          background-color var(--glass-control-hover-fill)
+          color var(--text-color)
+          font-weight 700
+          border-color var(--glass-edge)
+          box-shadow var(--glass-control-shadow)
 
     .sankey-info
       display flex
       align-items center
-      gap 0.8rem
-      font-size 0.95rem
+      gap 0.7rem
+      font-size 0.9rem
 
       .filter-status-label
         color var(--secondary-text-color)
 
       .active-filter-value
-        font-weight bold
-        color var(--text-color)
-        background var(--shadow-color1)
-        padding 0.3rem 0.8rem
-        border-radius 0.5rem
-        border 1px solid var(--shadow-color2)
+        font-weight 600
+        color var(--primary-color)
+        background var(--primary-soft)
+        padding 0.28rem 0.8rem
+        border-radius var(--radius-pill)
+        border 1px solid var(--primary-border)
 
       .reset-filter-btn
-        background transparent
-        border 1px solid var(--text-color)
+        liquid-glass-pill()
         color var(--text-color)
-        padding 0.3rem 0.8rem
-        border-radius 0.5rem
+        padding 0.3rem 0.85rem
+        border-radius var(--radius-pill)
         cursor pointer
         font-family inherit
-        font-size 0.85rem
+        font-size 0.82rem
         font-weight 600
         display inline-flex
         align-items center
         gap 0.3rem
-        transition all 0.25s ease
+        transition all 0.25s var(--ease-ios)
 
         &:hover
-          background var(--text-color)
-          color var(--main-color)
+          background var(--primary-color)
+          color #ffffff
+          border-color transparent
+          box-shadow 0 4px 12px var(--primary-glow)
 
-  // 2. 桑基图画布卡片 (Chart Card)
+  // 2. Liquid Glass Chart Showcase Card (`glass="clear"`)
   .sankey-chart-card
-    background var(--main-color)
-    border-radius 1.5rem
-    padding 1.5rem
-    box-shadow 0 4px 20px var(--shadow-color1)
-    border 1px solid var(--shadow-color1)
+    liquid-glass()
+    border-radius var(--radius-card-lg)
+    padding 1.75rem
     overflow visible
     position relative
     min-height 400px
@@ -108,31 +110,30 @@
     .sankey-loader
       text-align center
       color var(--secondary-text-color)
-      font-size 1.1rem
+      font-size 1.05rem
 
-  // D3 桑基图内部元素样式
+  // D3 Sankey Node & Link Styling
   .sankey-node
     rect
       cursor pointer
-      rx 4px
-      ry 4px
+      rx 6px
+      ry 6px
       transition fill-opacity 0.3s, stroke 0.3s, stroke-width 0.3s
 
       &:hover
-        stroke var(--text-color)
+        stroke var(--primary-color)
         stroke-width 1.5px
         fill-opacity 0.95 !important
 
     text
       font-family inherit
-      font-size 0.85rem
+      font-size 0.84rem
       font-weight 600
       fill var(--text-color)
       pointer-events none
       user-select none
-      text-shadow 0 1px 2px var(--main-color), 0 -1px 2px var(--main-color), 1px 0 2px var(--main-color), -1px 0 2px var(--main-color)
+      text-shadow 0 1px 4px var(--surface-solid)
 
-    // 筛选状态样式
     &.dimmed
       rect
         fill-opacity 0.15 !important
@@ -141,17 +142,16 @@
 
     &.active
       rect
-        stroke var(--text-color)
+        stroke var(--primary-color)
         stroke-width 2px
         fill-opacity 1 !important
       text
-        font-size 0.95rem
+        font-size 0.92rem
         fill var(--text-color)
-        text-shadow 0 0 4px var(--main-color)
 
   .sankey-link
     fill none
-    stroke-opacity 0.2
+    stroke-opacity 0.22
     transition stroke-opacity 0.3s
 
     &:hover
@@ -164,27 +164,24 @@
     &.highlighted
       stroke-opacity 0.65 !important
 
-  // 3. 悬浮提示框 (Tooltip)
+  // 3. Frosted Glass Popover Tooltip
   .sankey-tooltip
     position absolute
     z-index 1050
     pointer-events none
-    background var(--main-color)
-    backdrop-filter blur(10px)
-    border 1px solid var(--shadow-color2)
-    padding 0.85rem 1.1rem
-    border-radius 0.85rem
-    box-shadow 0 10px 30px var(--shadow-color2)
-    font-size 0.85rem
+    liquid-glass(var(--glass-bg-strong), var(--glass-blur-heavy), var(--glass-shadow-float))
+    padding 0.85rem 1.15rem
+    border-radius 16px
+    font-size 0.84rem
     color var(--text-color)
     line-height 1.5
-    transition opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1)
+    transition opacity 0.25s var(--ease-ios)
     opacity 0
 
     .tooltip-header
-      font-weight bold
-      margin-bottom 0.5rem
-      border-bottom 1px solid var(--shadow-color1)
+      font-weight 700
+      margin-bottom 0.45rem
+      border-bottom 1px solid var(--glass-divider)
       padding-bottom 0.4rem
       display flex
       justify-content space-between
@@ -194,70 +191,74 @@
     .tooltip-body
       font-size 0.8rem
       line-height 1.5
-      opacity 0.9
+      color var(--secondary-text-color)
 
-  // 4. 文章列表区域 (Filtered Articles)
+  // 4. Filtered Articles Grid
   .sankey-articles-section
-    margin-top 1rem
+    margin-top 0.5rem
 
     .articles-section-title
-      font-size 1.3rem
-      font-weight bold
+      font-size 1.35rem
+      font-weight 700
+      letter-spacing -0.015em
       display flex
       align-items center
-      gap 0.8rem
-      margin-bottom 1.5rem
+      gap 0.75rem
+      margin-bottom 1.25rem
       color var(--text-color)
 
       .articles-count-badge
-        font-size 0.9rem
-        font-weight normal
-        background var(--shadow-color1)
-        padding 0.2rem 0.6rem
-        border-radius 1rem
-        color var(--secondary-text-color)
-        border 1px solid var(--shadow-color2)
+        font-size 0.82rem
+        font-weight 600
+        liquid-glass-pill()
+        padding 0.2rem 0.7rem
+        border-radius var(--radius-pill)
+        color var(--primary-color)
+        font-variant-numeric tabular-nums
 
     .sankey-articles-list
       display grid
       grid-template-columns 1fr
-      gap 1rem
+      gap 1.15rem
 
       @media (min-width: 768px)
         grid-template-columns repeat(2, 1fr)
 
       .sankey-article-card
-        background var(--main-color)
-        border-radius 1rem
-        padding 1.25rem
-        box-shadow 0 2px 8px var(--shadow-color2)
-        border 1px solid var(--shadow-color1)
+        liquid-glass()
+        border-radius var(--radius-card)
+        padding 1.35rem 1.5rem
         display flex
         flex-direction column
         justify-content space-between
-        min-height 120px
-        transition all 0.3s ease
+        min-height 128px
+        transition transform 0.34s var(--ease-ios),
+                   box-shadow 0.34s var(--ease-ios),
+                   background 0.34s var(--ease-ios),
+                   border-color 0.34s var(--ease-ios)
         text-decoration none
         color inherit
 
         &:hover
           transform translateY(-4px)
-          box-shadow 0 10px 20px var(--shadow-color1)
-          border-color var(--secondary-text-color)
-
-        .article-card-header
-          margin-bottom 0.75rem
+          background-color var(--glass-bg-hover)
+          box-shadow var(--glass-shadow-hover)
+          border-color var(--primary-border)
 
           .article-card-title
-            margin 0 0 0.5rem 0
-            font-size 1.15rem
-            font-weight bold
-            line-height 1.4
             color var(--text-color)
-            transition color 0.2s ease
 
-          &:hover .article-card-title
-            color var(--secondary-text-color)
+        .article-card-header
+          margin-bottom 0.85rem
+
+          .article-card-title
+            margin 0 0 0.4rem 0
+            font-size 1.12rem
+            font-weight 700
+            line-height 1.4
+            letter-spacing -0.01em
+            color var(--text-color)
+            transition color 0.25s var(--ease-ios)
 
         .article-card-footer
           display flex
@@ -273,6 +274,7 @@
             display flex
             align-items center
             gap 0.3rem
+            font-variant-numeric tabular-nums
 
           .article-taxonomies
             display flex
@@ -280,15 +282,16 @@
             flex-wrap wrap
 
             .article-badge
-              background var(--secondary-color)
-              padding 0.15rem 0.4rem
-              border-radius 0.25rem
-              border 1px solid var(--shadow-color1)
-              font-size 0.75rem
+              liquid-glass-pill()
+              padding 0.18rem 0.6rem
+              border-radius var(--radius-pill)
+              font-size 0.74rem
 
               &.category-badge
-                color var(--text-color)
+                color var(--primary-color)
+                background var(--primary-soft)
+                border-color var(--primary-border)
                 font-weight 600
 
               &.tag-badge
-                opacity 0.85
+                color var(--secondary-text-color)

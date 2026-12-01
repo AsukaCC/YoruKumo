@@ -1,66 +1,89 @@
 .pagination
-  display: flex
-  justify-content: center
-  align-items: center
-  gap: 1rem
+  display flex
+  justify-content center
+  align-items center
+  gap 0.6rem
+  padding 0.45rem 0.75rem
+  border-radius var(--radius-pill)
+  liquid-glass()
+  width fit-content
+  margin 1.5rem auto 0.5rem
+
+  &:has(.pagination-placeholder),
+  &:empty
+    background none
+    background-image none
+    border none
+    box-shadow none
+    backdrop-filter none
+    -webkit-backdrop-filter none
+    padding 0
+    margin 0
 
 .pagination-placeholder
-  height: 2.5rem
-  width: 100%
+  height 1rem
+  width 100%
 
 .pagination-current
-  font-size: 1rem
-  color: var(--text-color)
-  font-weight: bold
+  font-size 0.95rem
+  color var(--text-color)
+  font-weight 600
 
 .pagination-item
-  display: flex
-  align-items: center
-  justify-content: center
-  min-width: 2.5rem
-  height: 2.5rem
-  padding: 0 0.5rem
-  border-radius: 0.5rem
-  color: var(--text-color)
-  text-decoration: none
-  transition: all 0.2s ease
-  background: var(--secondary-color)
-  font-size: 0.9rem
+  display flex
+  align-items center
+  justify-content center
+  min-width 2.35rem
+  height 2.35rem
+  padding 0 0.6rem
+  border-radius var(--radius-pill)
+  color var(--text-color)
+  text-decoration none
+  transition all 0.26s var(--ease-ios)
+  background transparent
+  border 1px solid transparent
+  font-size 0.9rem
+  font-weight 500
+  font-variant-numeric tabular-nums
 
   &:hover:not(.disabled)
-    background: var(--primary-color)
-    color: var(--secondary-text-color)
+    background-color var(--glass-control-hover-fill)
+    border-color var(--glass-edge)
+    color var(--text-color)
+    box-shadow var(--glass-control-shadow)
 
   &.current
-    background: var(--primary-color)
-    color: var(--secondary-text-color)
-    font-weight: bold
+    background var(--primary-color)
+    color #ffffff
+    border-color transparent
+    font-weight 700
+    box-shadow 0 4px 14px var(--primary-glow), inset 0 1px 0 rgba(255, 255, 255, 0.35)
 
   &.disabled
-    opacity: 0.5
-    cursor: not-allowed
+    opacity 0.38
+    cursor not-allowed
 
 .prev, .next
-  position: relative
-  min-width: 2.5rem
-  padding: 0
-  border-radius: 0.5rem
-  color: var(--text-color)
-  transition: background 0.2s ease
-  display: flex
-  align-items: center
-  justify-content: center
+  position relative
+  min-width 2.35rem
+  padding 0
+  border-radius var(--radius-pill)
+  color var(--text-color)
+  transition all 0.26s var(--ease-ios)
+  display flex
+  align-items center
+  justify-content center
 
   &:hover:not(.disabled)
-    background: var(--primary-color)
-    color: var(--secondary-text-color)
+    background var(--glass-pill-hover)
+    color var(--primary-color)
 
 .pagination-icon
-  width 1.2rem
-  height 1.2rem
-
-
+  width 1.15rem
+  height 1.15rem
 
 @media (max-width: 768px)
   .pagination
-    flex-wrap: wrap
+    flex-wrap wrap
+    max-width 95%
+    border-radius 24px

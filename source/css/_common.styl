@@ -1,22 +1,39 @@
-
-
 *
   margin 0
   padding 0
   box-sizing border-box
+  -webkit-tap-highlight-color transparent
 
 html
   scroll-behavior smooth
+  -webkit-font-smoothing antialiased
+  -moz-osx-font-smoothing grayscale
 
 body
-  font-family: "LXGW WenKai";
-  font-weight: normal;
+  font-family -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "LXGW WenKai", "PingFang SC", "Helvetica Neue", sans-serif
+  font-weight normal
   background-color var(--secondary-color)
   color var(--text-color)
   min-height 100vh
   min-width 320px
   display flex
   flex-direction column
+  position relative
+  overflow-x hidden
+
+  // Ambient Luminous Liquid Mesh Canvas (fixed behind all glass surfaces)
+  &::before
+    content ''
+    position fixed
+    inset 0
+    z-index -1
+    pointer-events none
+    background-color var(--secondary-color)
+    background-image \
+      radial-gradient(ellipse 68% 55% at 12% 14%, var(--bg-gradient-1) 0%, transparent 62%),
+      radial-gradient(ellipse 60% 52% at 88% 22%, var(--bg-gradient-2) 0%, transparent 60%),
+      radial-gradient(ellipse 65% 55% at 52% 88%, var(--bg-gradient-3) 0%, transparent 64%)
+    background-attachment fixed
 
 img
   width 100%
@@ -26,43 +43,147 @@ img
 a
   text-decoration none
   color var(--text-color)
+  transition color 0.25s var(--ease-ios), opacity 0.25s var(--ease-ios)
 
   &:hover
-    color: var(--secondary-text-color)
+    color var(--text-color)
+
+::selection
+  background var(--primary-soft)
+  color var(--accent-text)
 
 .icon
-  width: 100%;
-  height: 100%;
-  fill: currentColor;
-  overflow: hidden;
+  width 100%
+  height 100%
+  fill currentColor
+  overflow hidden
 
 .body-page-view
-  flex: 1
+  flex 1
   display flex
   flex-direction column
   align-items center
+  position relative
+  z-index 1
 
-
-/* 整个滚动条 */
+/* iOS Translucent Scrollbar */
 ::-webkit-scrollbar
-  width: 0.5rem
-  height: 0.5rem
+  width 6px
+  height 6px
 
-
-/* 滚动条轨道 */
 ::-webkit-scrollbar-track
-  background: transparent
-  border-radius: 0.5rem
+  background transparent
 
-
-/* 滚动条滑块 */
 ::-webkit-scrollbar-thumb
-  background: var(--main-color)
-  border-radius: 0.5rem
-  box-shadow: inset 0 0 0.5rem var(--shadow-color1),
-  inset 0 0 0.5rem var(--shadow-color2)
+  background var(--glass-border-subtle)
+  border-radius 9999px
+  border 1px solid transparent
+  transition background 0.25s ease
 
-
-/* 滚动条滑块悬停状态 */
 ::-webkit-scrollbar-thumb:hover
-  background: #555
+  background var(--secondary-text-color)
+
+/* ==========================================
+   @asukacc/liquid-sc iOS 26 Optical Lens & Caustic Ripple
+   ========================================== */
+@keyframes ios26-liquid-settle-a
+  0%
+    scale 1.028
+  42%
+    scale 0.992
+  74%
+    scale 1.004
+  100%
+    scale 1
+
+@keyframes ios26-liquid-settle-b
+  0%
+    scale 1.028
+  42%
+    scale 0.992
+  74%
+    scale 1.004
+  100%
+    scale 1
+
+@keyframes ios26-caustic-flow-a
+  0%
+    opacity 0
+    scale 0.35
+  22%
+    opacity 0.85
+  100%
+    opacity 0
+    scale 1.95
+
+@keyframes ios26-caustic-flow-b
+  0%
+    opacity 0
+    scale 0.35
+  22%
+    opacity 0.85
+  100%
+    opacity 0
+    scale 1.95
+
+.liquid-interactive
+  position relative
+  overflow hidden
+  isolation isolate
+  translate var(--liquid-tx, 0px) var(--liquid-ty, 0px)
+  will-change translate, scale
+
+  &::before
+    content ''
+    position absolute
+    inset 0
+    pointer-events none
+    border-radius inherit
+    opacity 0
+    background radial-gradient(120px circle at var(--liquid-x, 50%) var(--liquid-y, 50%), var(--liquid-lens) 0%, var(--liquid-lens-tint) 42%, transparent 74%)
+    transition opacity 280ms var(--ease-liquid)
+
+  &::after
+    content ''
+    position absolute
+    left var(--liquid-x, 50%)
+    top var(--liquid-y, 50%)
+    width max(115%, 110px)
+    aspect-ratio 1
+    translate -50% -50%
+    scale 0.35
+    opacity 0
+    pointer-events none
+    border-radius 9999px
+    filter blur(10px)
+    background radial-gradient(circle, var(--liquid-ripple-core) 0%, var(--liquid-ripple-ring) 48%, transparent 74%)
+
+  @media (hover: hover) and (pointer: fine)
+    &:hover::before
+      opacity 1
+
+  @media (prefers-reduced-motion: no-preference)
+    &[data-liquid-pressed="true"]
+      scale 1.028
+      filter brightness(1.05)
+      transition-duration 160ms
+      transition-timing-function var(--ease-apple)
+      &::before
+        opacity 1
+
+    &[data-liquid-settle="a"]:not([data-liquid-pressed="true"])
+      animation ios26-liquid-settle-a 420ms var(--ease-liquid)
+
+    &[data-liquid-settle="b"]:not([data-liquid-pressed="true"])
+      animation ios26-liquid-settle-b 420ms var(--ease-liquid)
+
+    &[data-liquid-ripple="a"]::after
+      animation ios26-caustic-flow-a 640ms var(--ease-liquid) forwards
+
+    &[data-liquid-ripple="b"]::after
+      animation ios26-caustic-flow-b 640ms var(--ease-liquid) forwards
+
+  @media (prefers-reduced-motion: reduce)
+    translate 0 0
+    scale 1
+

@@ -1,14 +1,17 @@
-// Code block container
+// macOS / iOS Liquid Glass Dark Code Container
 figure.highlight
   position relative
-  background #1e1e28
-  border-radius 12px
+  background rgba(22, 24, 34, 0.88)
+  backdrop-filter blur(20px) saturate(160%)
+  -webkit-backdrop-filter blur(20px) saturate(160%)
+  border 1px solid rgba(255, 255, 255, 0.12)
+  border-radius 18px
   margin 1.5rem 0
-  box-shadow 0 8px 24px rgba(0, 0, 0, 0.15)
+  box-shadow 0 12px 32px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14)
   overflow hidden
-  font-family Consolas, Monaco, Fira Code, monospace
+  font-family ui-monospace, SFMono-Regular, Menlo, Consolas, Monaco, Fira Code, monospace
   font-size 0.85rem
-  line-height 1.6
+  line-height 1.65
   max-width 100%
 
   table
@@ -18,6 +21,8 @@ figure.highlight
     margin 0 !important
     padding 0 !important
     border none !important
+    background transparent !important
+    border-radius 0 !important
 
   td
     padding 0 !important
@@ -49,8 +54,8 @@ figure.highlight
 
   .line
     display block
-    line-height 1.6
-    min-height 1.6em
+    line-height 1.65
+    min-height 1.65em
     white-space pre !important
     word-break normal !important
     overflow-wrap normal !important
@@ -59,100 +64,102 @@ figure.highlight
   br
     display none
 
-  // Toolbar styling
+  // Frosted Glass Window Toolbar
   .code-toolbar
     display flex
     justify-content space-between
     align-items center
-    background #161622
-    padding 0.6rem 1rem
-    border-bottom 1px solid rgba(255, 255, 255, 0.05)
+    background rgba(255, 255, 255, 0.04)
+    padding 0.65rem 1rem
+    border-bottom 1px solid rgba(255, 255, 255, 0.08)
     user-select none
 
     .code-dots
       display flex
-      gap 6px
+      gap 7px
 
       .code-dot
-        width 10px
-        height 10px
+        width 11px
+        height 11px
         border-radius 50%
         display inline-block
+        box-shadow inset 0 1px 1px rgba(255, 255, 255, 0.35)
 
         &.red
-          background #ff5f56
+          background #ff5f57
         &.yellow
-          background #ffbd2e
+          background #febc2e
         &.green
-          background #27c93f
+          background #28c840
 
     .code-meta
       display flex
       align-items center
-      gap 12px
+      gap 10px
 
       .code-lang
-        color #6c7086
-        font-size 0.75rem
+        color #8e95b0
+        font-size 0.72rem
         font-weight 600
         text-transform uppercase
-        letter-spacing 0.5px
+        letter-spacing 0.06em
 
       .code-copy-btn
-        background rgba(255, 255, 255, 0.05)
-        border 1px solid rgba(255, 255, 255, 0.1)
-        color #a6adc8
-        padding 2px 8px
-        border-radius 4px
-        font-size 0.7rem
+        background rgba(255, 255, 255, 0.08)
+        border 1px solid rgba(255, 255, 255, 0.14)
+        color #c7cde3
+        padding 3px 10px
+        border-radius 9999px
+        font-size 0.72rem
+        font-weight 500
         cursor pointer
-        transition all 0.2s ease
+        transition all 0.25s var(--ease-ios)
         font-family inherit
 
         &:hover
-          background rgba(255, 255, 255, 0.1)
-          color #cdd6f4
-          border-color rgba(255, 255, 255, 0.2)
+          background rgba(255, 255, 255, 0.16)
+          color #ffffff
+          border-color rgba(255, 255, 255, 0.26)
 
         &.copied
-          background rgba(39, 201, 63, 0.15)
-          border-color rgba(39, 201, 63, 0.3)
-          color #a6e3a1
+          background rgba(40, 200, 64, 0.2)
+          border-color rgba(40, 200, 64, 0.4)
+          color #86efac
 
   // Gutter & line numbers
   td.gutter
-    background #181825
-    color #585b70
-    text-align left !important
-    padding 0.8rem 0.8rem !important
+    background rgba(0, 0, 0, 0.18)
+    color #646a82
+    text-align right !important
+    padding 0.85rem 0.85rem !important
     user-select none
-    border-right 1px solid rgba(255, 255, 255, 0.05) !important
-    width 35px
+    border-right 1px solid rgba(255, 255, 255, 0.06) !important
+    width 42px
 
     .line
       display block
 
   // Code body
   td.code
-    padding 0.8rem 1rem !important
-    background #1e1e28
+    padding 0.85rem 1.1rem !important
+    background transparent
+    color #e2e8f0
     overflow-x auto
 
-    // Custom Scrollbar
     &::-webkit-scrollbar
-      height 8px
+      height 6px
     &::-webkit-scrollbar-track
-      background #1e1e28
+      background transparent
     &::-webkit-scrollbar-thumb
-      background #313244
-      border-radius 4px
+      background rgba(255, 255, 255, 0.16)
+      border-radius 9999px
       &:hover
-        background #45475a
+        background rgba(255, 255, 255, 0.28)
 
     pre
       overflow visible
 
-  // Syntax highlighting (Catppuccin Mocha theme style)
+  // Syntax highlighting (Catppuccin Mocha)
   .comment, .quote
     color #6c7086
     font-style italic

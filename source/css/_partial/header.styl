@@ -1,64 +1,94 @@
+// ==========================================
+// iOS 26 Persistent Floating Clear Liquid Glass Capsule Navbar
+// Aligned with @asukacc/liquid-sc `glass-clear` material tokens
+// ==========================================
 #header-container
-  position: fixed
-  width: 100%
-  top: 0
-  z-index: 1000
-  height:  4rem
-  padding: 1rem 2rem
-  box-sizing: border-box
+  position fixed
+  left 50%
+  top 0.9rem
+  width 92%
+  max-width 1080px
+  height 3.6rem
+  padding 0 1.25rem 0 1.65rem
+  transform translateX(-50%)
+  z-index 1000
+  box-sizing border-box
   display flex
   justify-content space-between
   align-items center
-  color: var(--text-color)
-  // 全面过渡效果，使高度变化、滑动隐藏/显示、背景切换和毛玻璃效果极其平稳
-  // 时长设为 0.4s，与 Swiper 收缩折叠动画时长及缓动曲线完全同步，实现完美统一
-  transition: height 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-              background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-              backdrop-filter 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-              -webkit-backdrop-filter 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-              border-bottom 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1)
+  color var(--text-color)
+  border-radius var(--radius-pill)
+  border 1px solid var(--glass-edge)
+  // Clear Liquid Glass surface (high translucency + strong specular refraction)
+  background-color var(--glass-fill-clear)
+  background-image linear-gradient(155deg, var(--glass-specular-top) 0%, var(--glass-specular-mid) 30%, transparent 60%, var(--glass-specular-bottom) 100%)
+  backdrop-filter blur(var(--glass-blur-clear-px)) saturate(var(--glass-saturate-clear)) brightness(calc(var(--glass-brightness) + 0.03)) contrast(var(--glass-contrast))
+  -webkit-backdrop-filter blur(var(--glass-blur-clear-px)) saturate(var(--glass-saturate-clear)) brightness(calc(var(--glass-brightness) + 0.03)) contrast(var(--glass-contrast))
+  box-shadow var(--glass-shadow-float)
+  transition top 0.38s var(--ease-liquid),
+             transform 0.38s var(--ease-liquid),
+             background-color 0.38s var(--ease-liquid),
+             border-color 0.38s var(--ease-liquid),
+             backdrop-filter 0.38s var(--ease-liquid),
+             -webkit-backdrop-filter 0.38s var(--ease-liquid),
+             box-shadow 0.38s var(--ease-liquid)
 
-  // 通过嵌套提升选择器优先级为 ID+Class (1-1-0)，优雅清除所有 !important 标记
+  @media (prefers-reduced-transparency: reduce)
+    background-color var(--popover)
+    background-image none
+    backdrop-filter none
+    -webkit-backdrop-filter none
+
+  // Top state: ultra-clear floating glass island (@asukacc/liquid-sc `glass="clear"`)
   &.header-top
-    height: 4rem
-    transform: translateY(0)
-    background-color: var(--header-bg-transparent)
-    // 使用极小初始值代替 none，保持 GPU 滤镜渲染管道激活，防止瞬间闪烁与掉帧
-    backdrop-filter: blur(0px) saturate(100%)
-    -webkit-backdrop-filter: blur(0px) saturate(100%)
-    box-shadow: none
+    top 0.9rem
+    transform translateX(-50%) translateY(0)
+    background-color var(--glass-fill-clear)
 
-  &.header-normal,
+  // Scrolled state: keep maximum `clear` transparency & specular refraction
+  &.header-normal
+    top 0.8rem
+    transform translateX(-50%) translateY(0)
+    background-color var(--glass-fill-clear)
+    backdrop-filter var(--glass-blur-clear)
+    -webkit-backdrop-filter var(--glass-blur-clear)
+    box-shadow var(--glass-shadow-float)
+
+  // Mobile menu expanded state: keep `clear` floating capsule
   &.header-mobile
-    height: 4rem
-    transform: translateY(0)
-    background-color: var(--header-bg)
-    backdrop-filter: blur(12px) saturate(180%)
-    -webkit-backdrop-filter: blur(12px) saturate(180%)
-    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03)
+    top 0.65rem
+    transform translateX(-50%) translateY(0)
+    background-color var(--glass-fill-clear)
+    backdrop-filter var(--glass-blur-clear)
+    -webkit-backdrop-filter var(--glass-blur-clear)
+    box-shadow var(--glass-shadow-float)
 
   &.header-hidden
-    height: 4rem
-    transform: translateY(-100%)
-
-
-
-
-
+    transform translateX(-50%) translateY(-140%)
 
 .logo
-  font-size 1.5rem
-  font-weight bold
+  font-size 1.28rem
+  font-weight 700
+  letter-spacing -0.025em
+  display flex
+  align-items center
 
   a
     text-decoration none
     color var(--text-color)
+    display inline-flex
+    align-items center
+    gap 0.5rem
+    transition opacity 0.25s var(--ease-liquid)
+
+    &:hover
+      color var(--text-color)
+      opacity 0.8
 
   img
-    max-height 40px
+    max-height 32px
     width auto
+    border-radius 9px
 
 .nav-menu
   display flex
@@ -68,66 +98,83 @@
   display flex
   list-style none
   margin 0
-  padding 0
-  gap 2rem
+  padding 0.2rem
+  gap 0.3rem
+  border-radius var(--radius-pill)
 
   a
-    display inline-block
-    text-align center
-    width 4rem
+    display inline-flex
+    align-items center
+    justify-content center
+    min-width 4rem
+    padding 0.4rem 1.02rem
+    border-radius var(--radius-pill)
     text-decoration none
     color var(--text-color)
-    line-height 2rem
-    font-size 1.2rem
-    font-weight bold
+    line-height 1.3
+    font-size 0.94rem
+    font-weight 600
     position relative
-    padding-bottom 4px
+    border 1px solid transparent
+    transition background-color 0.28s var(--ease-liquid),
+               color 0.28s var(--ease-liquid),
+               border-color 0.28s var(--ease-liquid),
+               box-shadow 0.28s var(--ease-liquid),
+               transform 0.28s var(--ease-liquid)
 
     &::after
-      content ''
-      position absolute
-      bottom 0
-      left 0
-      width 0
-      height 2px
-      background-color var(--text-color)
-      transition width 0.3s ease
+      display none
 
-    &:hover::after
-      width 100%
+    &:hover
+      background-color var(--glass-control-fill)
+      border-color var(--glass-edge)
+      color var(--text-color)
+      box-shadow var(--glass-control-shadow)
 
-    &.active::after
-      width 100%
-      background-color var(--text-color)
+    &.active
+      background-color var(--glass-control-hover-fill)
+      border-color var(--glass-edge)
+      color var(--text-color)
+      font-weight 700
+      box-shadow var(--glass-control-shadow)
 
 .menu-toggle
   display none
   position relative
-  width 1.5rem
-  height 1.5rem
-  background none
-  border none
+  width 2.2rem
+  height 2.2rem
+  border-radius 50%
+  background-color var(--glass-control-fill)
+  border 1px solid var(--glass-edge)
+  box-shadow var(--glass-control-shadow)
   cursor pointer
   padding 0
   color var(--text-color)
   z-index 1001
+  transition transform 0.25s var(--ease-liquid), background-color 0.25s var(--ease-liquid)
+
+  &:hover
+    background-color var(--glass-control-hover-fill)
+
+  &:active
+    transform scale(0.94)
 
   span.line
     position absolute
-    left 0
-    width 100%
+    left 26%
+    width 48%
     height 2px
     background-color var(--text-color)
-    border-radius 2px
-    transition all 0.4s cubic-bezier(0.16, 1, 0.3, 1)
+    border-radius 9999px
+    transition all 0.38s var(--ease-liquid)
 
     &.line-1
-      top 25%
+      top 33%
     &.line-2
       top 50%
       transform translateY(-50%)
     &.line-3
-      top 75%
+      top 67%
       transform translateY(-100%)
 
   &[aria-expanded="true"]
@@ -142,65 +189,67 @@
       transform translateY(-50%) rotate(-45deg)
 
 // ==========================================
-// 三端自适应兼容设计 (手机、平板、电脑)
+// Responsive Breakpoints
 // ==========================================
-
-// 1. 电脑端 (宽屏) 样式优化
-@media (min-width: 1025px)
-  #header-container
-    padding: 1rem 4rem // 大气宽屏内边距
-
-// 2. 平板端 样式优化 (防重叠拥挤)
 @media (min-width: 769px) and (max-width: 1024px)
   #header-container
-    padding: 1rem 2.5rem
-  
-  .nav-list
-    gap 1.5rem // 减小间距以防挤压 Logo
-    
-    a
-      font-size 1.1rem
-      width 3.5rem
+    width 94%
+    max-width 920px
+    padding 0 1.1rem 0 1.4rem
 
-// 3. 手机端 样式优化 (展开高斯模糊毛玻璃)
+  .nav-list
+    gap 0.2rem
+
+    a
+      font-size 0.9rem
+      padding 0.36rem 0.88rem
+
 @media (max-width: 768px)
   #header-container
-    padding: 1rem 1.5rem
-  
+    top 0.65rem
+    width calc(100% - 1.5rem)
+    height 3.4rem
+    padding 0 0.85rem 0 1.25rem
+
+    &.header-top,
+    &.header-normal,
+    &.header-mobile
+      top 0.65rem
+
   .logo
-    font-size 1.3rem
+    font-size 1.16rem
 
   .menu-toggle
     display block
 
   .nav-menu
-    position absolute
-    top 100%
-    left 0
-    right 0
-    height calc(100vh - 4rem)
+    position fixed
+    top 4.65rem
+    left 0.75rem
+    right 0.75rem
+    height auto
+    max-height calc(100vh - 6rem)
+    border-radius var(--radius-card-lg)
     opacity 0
     visibility hidden
-    transform translateY(-10px)
-    transition opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-               transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-               visibility 0.4s cubic-bezier(0.16, 1, 0.3, 1)
-    // 手机端菜单背景高斯模糊 (Glassmorphism)，质感统一
-    background: var(--mobile-menu-bg)
-    backdrop-filter: blur(20px) saturate(180%)
-    -webkit-backdrop-filter: blur(20px) saturate(180%)
+    transform translateY(-12px) scale(0.97)
+    transition opacity 0.38s var(--ease-liquid),
+               transform 0.38s var(--ease-liquid),
+               visibility 0.38s var(--ease-liquid)
+    liquid-glass(var(--glass-fill-clear), var(--glass-blur-clear), var(--glass-shadow-float))
+    overflow hidden
 
     &.active
       opacity 1
       visibility visible
-      transform translateY(0)
+      transform translateY(0) scale(1)
 
   .nav-list
     width 100%
     height auto
     flex-direction column
-    gap 0.75rem
-    padding 3rem 2rem
+    gap 0.45rem
+    padding 1.1rem
 
     li
       width 100%
@@ -211,46 +260,40 @@
       align-items center
       justify-content center
       width 100%
-      font-size 1.25rem
+      font-size 1.05rem
       font-weight 600
       text-align center
-      padding 0.8rem 1.5rem
-      border-radius 12px
-      transition all 0.3s cubic-bezier(0.16, 1, 0.3, 1)
+      padding 0.82rem 1.2rem
+      border-radius 16px
+      transition all 0.28s var(--ease-liquid)
       color var(--text-color)
       position relative
 
-      &::after
-        display none !important
-
-      // 移动端使用精致的圆角药丸悬停/轻触反馈背景
       &:hover, &:active
-        background var(--shadow-color2)
-        transform translateY(-2px)
+        background-color var(--glass-control-fill)
+        border-color var(--glass-edge)
+        transform scale(0.99)
         color var(--text-color)
 
       &.active
-        background var(--shadow-color1)
+        background-color var(--glass-control-hover-fill)
+        border-color var(--glass-edge)
         color var(--text-color)
-        font-weight bold
+        font-weight 700
+        box-shadow var(--glass-control-shadow)
 
-  // 菜单项波浪式渐现动效 (Staggered Entrance Animation)
   @keyframes menuFadeIn
     from
       opacity 0
-      transform translateY(15px)
+      transform translateY(10px)
     to
       opacity 1
       transform translateY(0)
 
   .nav-menu.active
     .nav-list li
-      animation menuFadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both
-      
+      animation menuFadeIn 0.4s var(--ease-liquid) both
+
       for i in (1..8)
         &:nth-child({i})
-          animation-delay (0.05s * i)
-
-
-
-
+          animation-delay (0.04s * i)

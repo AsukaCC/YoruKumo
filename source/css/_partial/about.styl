@@ -24,7 +24,7 @@
       max-width 100%
       height auto
       margin 1rem 0
-      border-radius 8px
+      border-radius 16px
 
     a
       color var(--primary-color)
@@ -33,141 +33,158 @@
       &:hover
         text-decoration underline
 
+// Liquid Glass Profile Sheet (`glass="clear"` highest transparency)
 .about-main
-  max-width 800px
-  margin 0 auto
-  padding 2rem
+  width 100%
+  max-width 760px
+  margin 0.5rem auto 1rem
+  padding 3rem 2.75rem
   text-align center
+  liquid-glass()
+  border-radius var(--radius-card-lg)
 
   .about-avatar
-    margin-bottom 3rem
+    margin-bottom 1.75rem
+    display inline-block
+    padding 6px
+    border-radius 50%
+    background linear-gradient(135deg, rgba(255, 255, 255, 0.75), var(--primary-soft))
+    border 1px solid var(--glass-border)
+    box-shadow 0 12px 32px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.85)
 
     img
-      width 180px
-      height 180px
+      width 148px
+      height 148px
       border-radius 50%
       object-fit cover
-      box-shadow 0 0 20px rgba(0, 0, 0, 0.1)
-      transition transform 0.3s ease
+      display block
+      transition transform 0.4s var(--ease-spring)
 
       &:hover
-        transform scale(1.05)
+        transform scale(1.04)
 
   .about-name
-    font-size 1.8rem
-    font-weight 600
+    font-size 1.9rem
+    font-weight 700
+    letter-spacing -0.025em
     color var(--text-color)
-    margin 0 auto 2rem
+    margin 0 auto 0.75rem
     text-align center
 
   .about-description
-    margin-bottom 3rem
+    margin-bottom 2.5rem
 
     p
-      font-size 1.1rem
-      line-height 1.8
-      color var(--text-color)
-      max-width 600px
+      font-size 1.05rem
+      line-height 1.75
+      color var(--secondary-text-color)
+      max-width 520px
       margin 0 auto
 
   .about-social
     display flex
     justify-content center
-    gap 2rem
+    gap 1.5rem
 
     .social-item
       display flex
       align-items center
       justify-content center
-      width 45px
-      height 45px
+      width 46px
+      height 46px
       border-radius 50%
-      background var(--main-color)
-      transition all 0.3s ease
-      box-shadow 0 2px 10px rgba(0, 0, 0, 0.1)
+      liquid-glass-pill()
+      transition all 0.3s var(--ease-ios)
 
       &:hover
         transform translateY(-3px)
-        box-shadow 0 5px 15px rgba(0, 0, 0, 0.2)
-        background var(--secondary-color)
+        background var(--glass-pill-hover)
+        border-color var(--primary-border)
 
       .icon
-        width 24px
-        height 24px
+        width 22px
+        height 22px
         color var(--text-color)
 
-
 .about-links
-  margin-top: 2rem
-  text-align: left
+  margin-top 1.5rem
+  padding-top 1.5rem
+  border-top 1px solid var(--glass-divider)
+  text-align left
 
   h3
-    margin: 1.5rem 0 1rem
-    font-size: 1.2rem
-    color: var(--text-color)
-    position: relative
-    padding-left: 1rem
+    margin 1.25rem 0 0.9rem
+    font-size 1.08rem
+    font-weight 700
+    letter-spacing -0.01em
+    color var(--text-color)
+    position relative
+    padding-left 0.9rem
 
     &:before
-      content: ''
-      position: absolute
-      left: 0
-      top: 50%
-      transform: translateY(-50%)
-      width: 4px
-      height: 1em
-      background: var(--primary-color)
-      border-radius: 2px
+      content ''
+      position absolute
+      left 0
+      top 50%
+      transform translateY(-50%)
+      width 3.5px
+      height 1em
+      background var(--primary-color)
+      border-radius 9999px
+      box-shadow 0 0 8px var(--primary-glow)
 
   .links-section
-    margin-bottom: 2rem
-    padding-left: 0
-    display: flex
-    flex-wrap: wrap
-    gap: 1rem
+    margin-bottom 1.75rem
+    padding-left 0
+    display flex
+    flex-wrap wrap
+    gap 0.85rem
 
   .link-item
-    display: flex
-    align-items: center
-    padding: 0.6rem 1.2rem
-    border-radius: 16px
-    background: var(--main-color)
-    border: 1px solid rgba(128, 128, 128, 0.1)
-    box-shadow: 0 4px 10px var(--shadow-color2)
-    transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease
-    text-decoration: none
-    color: var(--text-color)
+    display inline-flex
+    align-items center
+    padding 0.65rem 1.2rem
+    border-radius var(--radius-pill)
+    liquid-glass-pill()
+    transition background 0.28s var(--ease-ios),
+               border-color 0.28s var(--ease-ios),
+               box-shadow 0.28s var(--ease-ios),
+               transform 0.28s var(--ease-ios)
+    text-decoration none
+    color var(--text-color)
 
     &[href], &.copy-btn
-      cursor: pointer
+      cursor pointer
 
       &:hover
-        border-color: var(--primary-color)
-        box-shadow: 0 6px 15px var(--shadow-color1)
-        text-decoration: none
-        transform: translateY(-2px)
+        background-color var(--glass-bg-hover)
+        border-color var(--primary-border)
+        box-shadow var(--glass-shadow-hover)
+        text-decoration none
+        transform translateY(-2px)
 
         span
-          color: var(--primary-color)
-          opacity: 1
+          color var(--text-color)
+          opacity 1
 
         .icon
-          color: var(--primary-color)
+          color var(--accent-text)
 
     .icon
-      width: 1.5rem
-      height: 1.5rem
-      margin-right: 0.75rem
-      color: var(--text-color)
-      transition: color 0.3s ease
+      width 1.35rem
+      height 1.35rem
+      margin-right 0.65rem
+      color var(--text-color)
+      transition color 0.28s var(--ease-ios)
 
     span
-      font-size: 0.95rem
-      color: var(--text-color)
-      opacity: 0.8
-      transition: color 0.3s ease, opacity 0.3s ease
+      font-size 0.92rem
+      font-weight 500
+      color var(--text-color)
+      opacity 0.9
+      transition color 0.28s var(--ease-ios), opacity 0.28s var(--ease-ios)
 
-// FOUC Prevention: hide elements while GSAP is loading, unless no-gsap is present
+// FOUC Prevention while GSAP loads
 html:not(.no-gsap)
   .about-avatar
   .about-name
@@ -177,10 +194,10 @@ html:not(.no-gsap)
     opacity 0
     will-change transform, opacity
 
-/* 提示消息样式 (Toast Notification Styling) */
+/* iOS Dynamic Island / Liquid Glass Toast Notification */
 .toast-container
   position fixed
-  top 30px
+  top 1.25rem
   left 50%
   transform translateX(-50%)
   z-index 9999
@@ -194,19 +211,15 @@ html:not(.no-gsap)
   display flex
   align-items center
   gap 10px
-  padding 0.75rem 1.5rem
-  background var(--main-color)
-  border 1px solid rgba(128, 128, 128, 0.15)
-  border-radius 20px
-  box-shadow 0 10px 30px var(--shadow-color1)
-  backdrop-filter blur(12px)
-  -webkit-backdrop-filter blur(12px)
+  padding 0.72rem 1.4rem
+  liquid-glass(var(--glass-fill-clear), var(--glass-blur-clear), var(--glass-shadow-float))
+  border-radius var(--radius-pill)
   color var(--text-color)
-  font-size 0.95rem
-  font-weight 500
-  transform translateY(-20px) scale(0.9)
+  font-size 0.92rem
+  font-weight 600
+  transform translateY(-22px) scale(0.9)
   opacity 0
-  transition all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)
+  transition all 0.42s var(--ease-spring)
 
   &.show
     transform translateY(0) scale(1)
@@ -224,3 +237,15 @@ html:not(.no-gsap)
       width 100%
       height 100%
       fill currentColor
+
+@media (max-width: 768px)
+  .about-main
+    padding 2rem 1.35rem
+    border-radius 22px
+
+    .about-avatar img
+      width 120px
+      height 120px
+
+    .about-name
+      font-size 1.55rem

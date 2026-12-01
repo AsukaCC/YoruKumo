@@ -1,16 +1,27 @@
 .to-top
-    display none
-    position fixed
-    bottom 5rem
-    right 2rem
-    width 3rem
-    height 3rem
-    padding 0.5rem
-    color var(--text-color)
-    background-color var(--secondary-color)
-    box-shadow 0 0 1rem var(--shadow-color1)
-    border-radius 50%
-    justify-content center
-    align-items center
-    cursor pointer
-    z-index 999
+  display none
+  position fixed
+  bottom 2.5rem
+  right 2rem
+  width 3.1rem
+  height 3.1rem
+  padding 0.65rem
+  color var(--text-color)
+  liquid-glass(var(--glass-fill-clear), var(--glass-blur-clear), var(--glass-shadow-float))
+  border-radius 50%
+  justify-content center
+  align-items center
+  cursor pointer
+  z-index 999
+  transition background 0.3s var(--ease-ios), color 0.3s var(--ease-ios), border-color 0.3s var(--ease-ios)
+
+  &:hover
+    color var(--primary-color)
+    border-color var(--primary-border)
+
+@media (max-width: 768px)
+  .to-top
+    bottom 1.75rem
+    right 1.25rem
+    width 2.85rem
+    height 2.85rem
